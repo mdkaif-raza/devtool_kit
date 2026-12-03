@@ -16,7 +16,12 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
-    const backendUrl = process.env.BACKEND_URL || "https://devtool-kit-backend.onrender.com/" || "http://localhost:5000";
+    const rawBackendUrl =
+      process.env.BACKEND_URL ||
+      (process.env.NODE_ENV === "production"
+        ? "https://devtool-kit-backend.onrender.com"
+        : "http://localhost:5000");
+    const backendUrl = rawBackendUrl.replace(/\/+$/, "");
     return [
       {
         source: "/api/request",
