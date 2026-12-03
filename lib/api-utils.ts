@@ -1,5 +1,17 @@
 import type { HttpMethod, KeyValueRow } from "@/types/api-builder";
 
+export function getApiUrl(path: string): string {
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_API_URL ||
+    (process.env.NODE_ENV === "production"
+      ? "https://devtool-kit-backend.onrender.com"
+      : "")
+  ).replace(/\/+$/, "");
+
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${baseUrl}${normalizedPath}`;
+}
+
 export const HTTP_METHODS: readonly HttpMethod[] = [
   "GET",
   "POST",

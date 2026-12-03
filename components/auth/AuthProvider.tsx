@@ -7,6 +7,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { getApiUrl } from "@/lib/api-utils";
 import type { AuthActionResult, AuthUser } from "@/types/auth";
 
 interface AuthContextValue {
@@ -32,7 +33,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     async function loadSession() {
       try {
-        const res = await fetch("/api/auth/me", {
+        const res = await fetch(getApiUrl("/api/auth/me"), {
           credentials: "include",
         });
 
@@ -65,7 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = useCallback(
     async (email: string, password: string): Promise<AuthActionResult> => {
       try {
-        const res = await fetch("/api/auth/login", {
+        const res = await fetch(getApiUrl("/api/auth/login"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
@@ -104,7 +105,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       password: string
     ): Promise<AuthActionResult> => {
       try {
-        const res = await fetch("/api/auth/register", {
+        const res = await fetch(getApiUrl("/api/auth/register"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
@@ -138,7 +139,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = useCallback(async () => {
     try {
-      await fetch("/api/auth/logout", {
+      await fetch(getApiUrl("/api/auth/logout"), {
         method: "POST",
         credentials: "include",
       });

@@ -7,6 +7,7 @@ import { ResponseViewer } from "@/components/api-builder/ResponseViewer";
 import {
   createEmptyRow,
   formatResponseBody,
+  getApiUrl,
   isBodyEnabled,
   rowsToRecord,
 } from "@/lib/api-utils";
@@ -117,7 +118,7 @@ export function ApiRequestBuilder() {
     const startTime = performance.now();
 
     try {
-      const res = await fetch("/api/request", {
+      const res = await fetch(getApiUrl("/api/request"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
